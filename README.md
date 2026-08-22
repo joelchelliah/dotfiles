@@ -25,6 +25,23 @@ That's it. The script is idempotent — re-run it any time.
 ./install.sh --macos    # just apply system defaults
 ```
 
+## Migrating a machine from the old setup
+
+On a machine still using the old layout — where zsh config came from the
+separate `oh-my-zsh-custom` repo cloned into `~/.oh-my-zsh/custom`:
+
+```bash
+cd ~/src/dotfiles
+git pull
+./migrate-from-old-setup.sh
+```
+
+It backs up the old clone (warning first if it has uncommitted or unpushed
+work), removes the stale symlinks, moves any `secret.zsh` into
+`~/.zshrc.local`, then runs `install.sh`.
+
+Nothing is deleted — everything lands in `~/dotfiles-migration-backup-<date>/`.
+
 ## What's in here
 
 | Path | Links to | What it is |
@@ -41,7 +58,15 @@ That's it. The script is idempotent — re-run it any time.
 
 ## Machine-local config
 
-`~/.gitconfig.local`, `~/.zshrc.local`, etc...
+Two optional files stay **outside** the repo, for anything machine-specific or
+secret. `install.sh` creates them if missing.
+
+| File | For |
+|---|---|
+| `~/.zshrc.local` | Tokens, work paths, per-machine tweaks |
+| `~/.gitconfig.local` | Per-machine git overrides (e.g. a different email) |
+
+Both are loaded last, so they override anything in the committed configs.
 
 ## Tooling notes
 

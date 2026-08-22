@@ -117,16 +117,18 @@ install_oh_my_zsh() {
 create_local_files() {
   step "Machine-local config"
 
+  # user.email is committed in git/gitconfig, so no prompt is needed. This file
+  # is only for per-machine overrides (a different address, work-specific
+  # settings); git/gitconfig includes it, and it wins over the committed values.
   if [[ -f "$HOME/.gitconfig.local" ]]; then
     # shellcheck disable=SC2088  # display text, not a path
     ok "~/.gitconfig.local exists"
   else
-    local email
-    read -r -p "  git email address: " email
-    cat > "$HOME/.gitconfig.local" <<EOF
+    cat > "$HOME/.gitconfig.local" <<'EOF'
 # Machine-local git config. NOT committed to dotfiles.
-[user]
-	email = $email
+# Optional: overrides anything in git/gitconfig. e.g. a different address:
+#   [user]
+#   	email = other@example.com
 EOF
     ok "created ~/.gitconfig.local"
   fi
