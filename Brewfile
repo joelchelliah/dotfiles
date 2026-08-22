@@ -5,11 +5,6 @@
 #   brew bundle cleanup --file=Brewfile
 # Add --force to actually remove them.
 
-# # # # # # # # # # # # # # # # # # # # # # # #
-# #                  TAPS                    # #
-# # # # # # # # # # # # # # # # # # # # # # # #
-
-tap "homebrew/bundle"
 
 # # # # # # # # # # # # # # # # # # # # # # # #
 # #                  SHELL                   # #
@@ -69,6 +64,11 @@ brew "colima"                  # container runtime (no Docker Desktop)
 brew "docker"                  # docker CLI only
 brew "docker-completion"
 brew "postgresql@15"
+
+# Third-party tap — Homebrew requires it to be trusted before use:
+#   brew tap supabase/tap && brew trust supabase/tap
+# install.sh does this automatically.
+tap "supabase/tap"
 brew "supabase/tap/supabase"
 
 # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,6 +83,16 @@ brew "jadx"                    # android dex decompiler
 # # # # # # # # # # # # # # # # # # # # # # # #
 # #                  APPS                    # #
 # # # # # # # # # # # # # # # # # # # # # # # #
+#
+# ⚠️  On a machine where these apps were installed BY HAND, `brew bundle`
+#     tries to "adopt" them. Adoption needs sudo, and if it can't prompt
+#     (non-interactive shell, background job) it fails AND purges the app —
+#     i.e. it deletes the app you already had.
+#
+#     Always run cask installs interactively, in a real terminal:
+#         brew install --cask --adopt ghostty
+#
+#     These lines are safe on a FRESH machine, where there is nothing to adopt.
 
 cask "ghostty"                 # terminal — config in ghostty/
 cask "visual-studio-code"

@@ -1,13 +1,11 @@
 [user]
 	name = Joel Chelliah
-	# email lives in ~/.gitconfig.local (not committed) — see include below
+	email = joel.chelliah@bekk.no
 
 [github]
 	user = joelchelliah
 
 [include]
-	# Machine-local overrides: user.email, work-specific settings, etc.
-	# Created by install.sh if missing. Never committed.
 	path = ~/.gitconfig.local
 
 [alias]

@@ -25,8 +25,24 @@ window-padding-y = 4
 theme = Solarized Dark Patched
 foreground = 9999aa
 background = 1f1f2a
-font-family = "Fira Code"
+# Font family names must match EXACTLY what the system reports. Check with:
+#   ghostty +list-fonts | grep -i fira
+# "Fira Code" (with a space) is NOT installed — the Nerd Font build registers
+# itself as "FiraCode Nerd Font Mono", and a name that doesn't resolve falls
+# back to the default font silently.
+font-family = "FiraCode Nerd Font Mono"
 font-size = 14
+
+# Ligatures (-> => != === etc.) are ON by default in Ghostty via the font's
+# `calt`/`liga` features. To turn them off:
+#   font-feature = -calt
+#   font-feature = -liga
+#
+# Fira Code also ships optional stylistic sets — enable individually, e.g.:
+#   font-feature = ss01   # alternate r
+#   font-feature = ss02   # alternate <= >=
+#   font-feature = cv31   # alternate italic a
+# Full list: https://github.com/tonsky/FiraCode/wiki/How-to-enable-stylistic-sets
 minimum-contrast = 3
 
 # Punchier green than Solarized's olive #859900

@@ -1,54 +1,104 @@
-# 🚀 Dotfiles and setup for new Mac!
+# 🚀 Dotfiles
 
-When running on a brand new Mac, remember to update it to the lastest version before proceeding (**About this mac** → **Software update**).
+Mac setup: shell, git, terminal, packages and system defaults.
 
+## Setup on a new Mac
 
-## 🛠️ Base setup
-1. Clone this repo: `git clone git@github.com:joelchelliah/dotfiles.git`.
-2. Run `setup.sh` and follow the instructions. Might need to run again partially if there are any hiccups.
+Update macOS first (**System Settings** → **General** → **Software Update**), then:
 
-
-## 🐚 Oh my ZSH setup
-Should have already been installed during `setup.sh`.
-
-Check by running `zsh`. If not yet installed, run:
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
+git clone git@github.com:joelchelliah/dotfiles.git ~/src/dotfiles
+cd ~/src/dotfiles
+./install.sh
 ```
 
-- More info [here](https://github.com/robbyrussell/oh-my-zsh).
+That's it. The script is idempotent — re-run it any time.
 
-#### :octocat: Clone custom settings
+> On a truly fresh Mac the first run installs the Xcode command line tools and
+> exits. Run it again once that finishes.
+
+### Partial runs
+
 ```bash
-# Delete existing custom folder
-rm -rf ~/.oh-my-zsh/custom
-
-# Clone custom folder from repo
-git clone git@github.com:joelchelliah/oh-my-zsh-custom.git ~/.oh-my-zsh/custom
+./install.sh --links    # just re-link dotfiles
+./install.sh --brew     # just sync Homebrew packages
+./install.sh --macos    # just apply system defaults
 ```
 
-#### 🦾 Install powerlevel10k theme
+## What's in here
+
+| Path | Links to | What it is |
+|---|---|---|
+| `zsh/zshrc` | `~/.zshrc` | Shell config |
+| `zsh/p10k.zsh` | `~/.p10k.zsh` | Prompt theme |
+| `zsh/custom/` | `$ZSH_CUSTOM` | Aliases, functions, completions |
+| `git/gitconfig` | `~/.gitconfig` | Git config and aliases |
+| `ghostty/config` | `~/.config/ghostty/config` | Terminal |
+| `mise/config.toml` | `~/.config/mise/config.toml` | Language runtime versions |
+| `Brewfile` | — | Every package and app |
+| `macos/defaults.sh` | — | System preferences |
+| `lib/link.sh` | — | Symlink helper used by `install.sh` |
+
+## Machine-local config
+
+`~/.gitconfig.local`, `~/.zshrc.local`, etc...
+
+## Tooling notes
+
+### Runtimes — `mise`
+
+Replaces nvm, rbenv and pyenv. Reads `.nvmrc`, `.python-version` and
+`.mise.toml`, and switches automatically on `cd`.
+
 ```bash
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+mise use -g node@22    # set the global default
+mise use node@20       # pin for this project (writes .mise.toml)
+mise ls                # what's installed
+mise current           # what's active here
+mise shell java@17     # temporary, this shell only
 ```
-- More info [here](https://github.com/romkatv/powerlevel10k#oh-my-zsh)
 
-#### 🔗 Symlink `.zshrc` and `.p10k.zsh`
+Global versions live in `mise/config.toml` and are committed.
+
+### Packages — `Brewfile`
+
 ```bash
-# Delete existing .zshrc and .p10k.zsh
-rm ~/.zshrc  ~/.p10k.zsh
-
-# Link .zshrc and .p10k.zsh from custom folder
-ln -s ~/.oh-my-zsh/custom/zshrc ~/.zshrc
-ln -s ~/.oh-my-zsh/custom/p10k.zsh ~/.p10k.zsh
+brew bundle --file=Brewfile           # install everything listed
+brew bundle cleanup --file=Brewfile   # list installed-but-unlisted packages
 ```
 
-## 🎩 Powerlevel10K Config
-- Download and install Powerlevel10k-supported fonts [here](https://github.com/romkatv/powerlevel10k#meslo-nerd-font-patched-for-powerlevel10k)
-- Restart terminal to flush fonts, then select the downloaded fonts in the preferences.
-- The Warp AI terminal should now be fully set up by now, based on the cloned configs. Further changes to the customization can be done here: https://www.warp.dev/blog/how-to-set-up-powerlevel10k-on-warp
+Add `--force` to `cleanup` to actually remove them.
 
+### Shell
 
-## 📱 iPhone dev config
-- Install **Xcode** from the `App Store`.
-- Run `sudo xcodebuild -license` in the terminal and accept the license manually.
+Oh My Zsh with Powerlevel10k. `ZSH_CUSTOM` points at `zsh/custom/` in this repo,
+so `~/.oh-my-zsh` stays a plain upstream checkout that `omz update` can manage.
+
+The theme and plugins come from Homebrew, not vendored copies.
+
+### Modern CLI
+
+`ls`/`ll`/`la`/`lt` → **eza** · `cat` → **bat** · `lg` → **lazygit** ·
+`z`/`zi` → **zoxide**
+
+`rg` (ripgrep) and `fd` are installed but **not** aliased over `grep`/`find` —
+different flags, so shadowing them breaks scripts. The real tools are always
+reachable as `command ls`, `\cat`, `/bin/cat`.
+
+### Git diffs
+
+**difftastic** is the default for `git diff` (structural, syntax-aware).
+`git dd` gives a conventional line diff through **delta** when that reads better.
+
+## Manual steps
+
+Things `install.sh` can't do:
+
+- **App Store apps** — Xcode and anything else bought there
+- **Xcode license** — `sudo xcodebuild -license`
+- **1Password** — sign in
+- **Terminal font** — already set in `ghostty/config`; nothing to do. The
+  Brewfile installs the font, and the config selects it by exact family name.
+  If glyphs render as boxes, check the name matches:
+  `ghostty +list-fonts | grep -i fira`
+- **SSH keys** — `gh auth login` handles GitHub; other hosts are manual

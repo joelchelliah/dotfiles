@@ -5,3 +5,6 @@
 *.local
 secret.zsh
 zsh/custom/cache/
+
+# Local editor/agent state
+.claude/settings.local.json
