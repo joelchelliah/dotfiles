@@ -162,6 +162,7 @@ link_dotfiles() {
   link "$DOTFILES/zsh/zshrc"        "$HOME/.zshrc"                    || failed=1
   link "$DOTFILES/zsh/p10k.zsh"     "$HOME/.p10k.zsh"                 || failed=1
   link "$DOTFILES/git/gitconfig"    "$HOME/.gitconfig"                || failed=1
+  link "$DOTFILES/git/ignore"       "$HOME/.config/git/ignore"        || failed=1
   link "$DOTFILES/ghostty/config"   "$HOME/.config/ghostty/config"    || failed=1
   link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"  || failed=1
   (( failed )) && warn "some links were skipped — see ✗ above"
