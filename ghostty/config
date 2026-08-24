@@ -13,6 +13,9 @@ copy-on-select = true
 
 notify-on-command-finish = unfocused
 
+# Restore tabs/windows on next launch even after a normal Cmd+Q
+window-save-state = always
+
 background-blur = macos-glass-clear
 
 # Syntax is left,right / top,bottom — a single value sets both.

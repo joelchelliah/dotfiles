@@ -63,6 +63,7 @@ brew "dotnet"
 brew "colima"                  # container runtime (no Docker Desktop)
 brew "docker"                  # docker CLI only
 brew "docker-completion"
+brew "lazydocker"              # docker TUI
 brew "postgresql@15"
 
 # Third-party tap — Homebrew requires it to be trusted before use:

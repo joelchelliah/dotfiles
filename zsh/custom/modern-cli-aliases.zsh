@@ -28,3 +28,6 @@ fi
 
 ### 🐙 lazygit
 (( $+commands[lazygit] )) && alias lg='lazygit'
+
+### 🐳 lazydocker
+(( $+commands[lazydocker] )) && alias lzd='lazydocker'
