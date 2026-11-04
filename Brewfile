@@ -99,6 +99,7 @@ cask "ghostty"                 # terminal — config in ghostty/
 cask "visual-studio-code"
 cask "cursor"
 # cask "raycast" # Installing via brew seems to be broken. Crashes on sleep (31.08.26)
+cask "hammerspoon"             # window management — config in hammerspoon/
 cask "1password"
 cask "google-chrome"
 cask "slack"

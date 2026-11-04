@@ -165,6 +165,7 @@ link_dotfiles() {
   link "$DOTFILES/git/ignore"       "$HOME/.config/git/ignore"        || failed=1
   link "$DOTFILES/ghostty/config"   "$HOME/.config/ghostty/config"    || failed=1
   link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"  || failed=1
+  link "$DOTFILES/hammerspoon/init.lua" "$HOME/.hammerspoon/init.lua" || failed=1
   (( failed )) && warn "some links were skipped — see ✗ above"
   return 0
 }
