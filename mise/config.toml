@@ -2,3 +2,7 @@
 java = "temurin-21"
 node = "24"
 pnpm = "latest"
+uv = "latest"
+
+[settings.python]
+uv_venv_auto = "source"
