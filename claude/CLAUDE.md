@@ -1,0 +1,1 @@
+- Don't add Claude as co author to commits that you submit

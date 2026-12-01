@@ -166,6 +166,21 @@ link_dotfiles() {
   link "$DOTFILES/ghostty/config"   "$HOME/.config/ghostty/config"    || failed=1
   link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"  || failed=1
   link "$DOTFILES/hammerspoon/init.lua" "$HOME/.hammerspoon/init.lua" || failed=1
+
+  # gh rewrites config.yml by replacing it, which can turn this link back into
+  # a plain file. Harmless — just re-run './install.sh --links' if it drifts.
+  link "$DOTFILES/gh/config.yml"    "$HOME/.config/gh/config.yml"     || failed=1
+
+  # Claude Code: global instructions and UI prefs only. Everything else under
+  # ~/.claude (sessions, plugins, caches) is machine state and regenerates.
+  link "$DOTFILES/claude/CLAUDE.md"     "$HOME/.claude/CLAUDE.md"     || failed=1
+  link "$DOTFILES/claude/settings.json" "$HOME/.claude/settings.json" || failed=1
+
+  # ssh/config holds no key material — just hosts and ports. The keys
+  # themselves are never in this repo.
+  link "$DOTFILES/ssh/config"       "$HOME/.ssh/config"               || failed=1
+  chmod 700 "$HOME/.ssh" 2>/dev/null || true
+
   (( failed )) && warn "some links were skipped — see ✗ above"
   return 0
 }

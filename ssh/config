@@ -1,0 +1,13 @@
+# Client-side SSH config. Public — never put keys or secrets in here.
+
+# Colima writes its own Host entry for the container VM. Ignored silently
+# when colima isn't installed.
+Include ~/.colima/ssh_config
+
+# Port 22 is blocked on a lot of corporate and hotel networks. GitHub serves
+# SSH on 443 too, which gets through.
+Host github.com
+  Hostname ssh.github.com
+  Port 443
+  AddKeysToAgent yes
+  IdentityFile ~/.ssh/id_ed25519

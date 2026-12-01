@@ -7,15 +7,37 @@ Mac setup: shell, git, terminal, packages and system defaults.
 Update macOS first (**System Settings** → **General** → **Software Update**), then:
 
 ```bash
-git clone git@github.com:joelchelliah/dotfiles.git ~/src/dotfiles
+# HTTPS, not SSH — there is no key on the machine yet. `gh auth login`
+# creates one later in the run; switch the remote over afterwards with:
+#   git remote set-url origin git@github.com:joelchelliah/dotfiles.git
+git clone https://github.com/joelchelliah/dotfiles.git ~/src/dotfiles
 cd ~/src/dotfiles
 ./install.sh
 ```
 
 That's it. The script is idempotent — re-run it any time.
 
-> On a truly fresh Mac the first run installs the Xcode command line tools and
-> exits. Run it again once that finishes.
+> On a truly fresh Mac, typing `git` is what triggers the Xcode command line
+> tools install. Accept the dialog, wait for it, then clone. If `install.sh`
+> still finds them missing it prompts and exits — just run it again.
+
+### What the full run restores
+
+Everything tracked in this repo comes back automatically, because restoring
+*is* just re-creating the symlinks:
+
+- Homebrew + every package and app in the `Brewfile`
+- Oh My Zsh, then shell, git, terminal, Hammerspoon and `mise` configs
+- SSH client config, GitHub CLI prefs, Claude Code instructions
+- Language runtimes via `mise`
+- macOS system defaults (prompted)
+
+### What you have to do by hand
+
+Only the things deliberately kept out of a public repo, plus whatever macOS
+won't let a script touch. See [Manual steps](#manual-steps) for the full list —
+the short version is: sign into 1Password, re-issue the `~/.npmrc` tokens,
+import Raycast settings, and grant Hammerspoon accessibility permission.
 
 ### Partial runs
 
@@ -52,9 +74,23 @@ Nothing is deleted — everything lands in `~/dotfiles-migration-backup-<date>/`
 | `git/gitconfig` | `~/.gitconfig` | Git config and aliases |
 | `ghostty/config` | `~/.config/ghostty/config` | Terminal |
 | `mise/config.toml` | `~/.config/mise/config.toml` | Language runtime versions |
+| `hammerspoon/init.lua` | `~/.hammerspoon/init.lua` | Window management |
+| `ssh/config` | `~/.ssh/config` | SSH hosts — **no key material** |
+| `gh/config.yml` | `~/.config/gh/config.yml` | GitHub CLI prefs and aliases |
+| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions for Claude Code |
+| `claude/settings.json` | `~/.claude/settings.json` | Claude Code prefs |
 | `Brewfile` | — | Every package and app |
 | `macos/defaults.sh` | — | System preferences |
 | `lib/link.sh` | — | Symlink helper used by `install.sh` |
+
+### Editors
+
+**VSCode config is deliberately not in this repo.** Built-in Settings Sync
+already covers settings, keybindings, snippets, extensions, profiles and tasks
+— signing in restores all of it, and duplicating it here would just create two
+sources of truth that drift apart.
+
+The Brewfile installs the app; Settings Sync does the rest.
 
 ## Machine-local config
 
@@ -115,6 +151,20 @@ reachable as `command ls`, `\cat`, `/bin/cat`.
 **difftastic** is the default for `git diff` (structural, syntax-aware).
 `git dd` gives a conventional line diff through **delta** when that reads better.
 
+## What is deliberately *not* here
+
+**This repo is public.** Nothing with a credential in it gets committed, even
+when a config file next to it does:
+
+| Not committed | Why / how to restore |
+|---|---|
+| `~/.ssh/id_*` | Private keys. `gh auth login` mints a fresh one for GitHub. |
+| `~/.config/gh/hosts.yml` | OAuth token. Re-auth with `gh auth login`. |
+| `~/.npmrc` | Registry auth tokens. Re-issue the PATs. |
+| `~/.zsh_history` | Can contain pasted secrets. Move it by hand, outside git. |
+| `~/.kube/config` | Cluster creds. Regenerate from the cloud CLI. |
+| VSCode settings | Handled by Settings Sync — sign in and it all comes back. |
+
 ## Manual steps
 
 Things `install.sh` can't do:
@@ -122,8 +172,20 @@ Things `install.sh` can't do:
 - **App Store apps** — Xcode and anything else bought there
 - **Xcode license** — `sudo xcodebuild -license`
 - **1Password** — sign in
+- **VSCode Settings Sync** — sign in via the accounts icon in the bottom-left;
+  this is what restores settings, keybindings, snippets and extensions
 - **Terminal font** — already set in `ghostty/config`; nothing to do. The
   Brewfile installs the font, and the config selects it by exact family name.
   If glyphs render as boxes, check the name matches:
   `ghostty +list-fonts | grep -i fira`
 - **SSH keys** — `gh auth login` handles GitHub; other hosts are manual
+- **Repo remote** — the initial clone is over HTTPS; once `gh auth login` has
+  set up a key, switch it:
+  `git remote set-url origin git@github.com:joelchelliah/dotfiles.git`
+- **`~/.npmrc`** — re-issue the GitHub Packages and FontAwesome tokens; the
+  file itself is never committed
+- **Raycast** — settings are exported from the app itself (*Export Settings &
+  Data*), not from this repo
+- **Hammerspoon** — needs Accessibility permission granted in System Settings
+  on first launch; nothing can script that
+- **Shell history** — `~/.zsh_history` is not in git; copy it across by hand

@@ -8,3 +8,14 @@ zsh/custom/cache/
 
 # Local editor/agent state
 .claude/settings.local.json
+
+# link() writes these when it replaces a real file.
+*.backup-*
+
+# This repo is PUBLIC. These siblings of the committed configs carry live
+# credentials — belt and braces in case one ever gets copied in.
+gh/hosts.yml
+ssh/id_*
+ssh/known_hosts
+claude/.credentials.json
+.npmrc

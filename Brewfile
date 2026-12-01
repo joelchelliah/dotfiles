@@ -96,8 +96,7 @@ brew "jadx"                    # android dex decompiler
 #     These lines are safe on a FRESH machine, where there is nothing to adopt.
 
 cask "ghostty"                 # terminal — config in ghostty/
-cask "visual-studio-code"
-cask "cursor"
+cask "visual-studio-code"       # settings come from Settings Sync, not this repo
 # cask "raycast" # Installing via brew seems to be broken. Crashes on sleep (31.08.26)
 cask "hammerspoon"             # window management — config in hammerspoon/
 cask "1password"
