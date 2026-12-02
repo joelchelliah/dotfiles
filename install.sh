@@ -6,6 +6,7 @@
 #   ./install.sh              full run
 #   ./install.sh --links      just re-link dotfiles
 #   ./install.sh --brew       just sync Homebrew packages
+#   ./install.sh --todo       just list the manual steps still left
 #
 
 set -euo pipefail
@@ -229,6 +230,78 @@ apply_macos_defaults() {
   fi
 }
 
+print_manual_steps() {
+  step "Manual steps"
+  local pending=0
+  todo() {
+    printf '  %s☐%s %s\n' "$yellow" "$reset" "$1"
+    shift
+    local line
+    for line in "$@"; do info "    $line"; done
+    pending=$((pending + 1))
+  }
+
+  # ── checked: only listed while still missing ──
+
+  if [[ ! -d /Applications/Raycast.app ]]; then
+    todo "Install Raycast" \
+      "download from https://www.raycast.com (the brew cask crashes on sleep)"
+  fi
+
+  if [[ ! -d /Applications/Claude.app ]]; then
+    todo "Install the Claude desktop app" \
+      "brew install --cask claude   (or https://claude.ai/download)"
+  fi
+
+  if ! command -v claude >/dev/null 2>&1; then
+    todo "Install Claude Code" \
+      "brew install --cask claude-code"
+  fi
+  # A completed login stores its token in the Keychain. Only checks the item
+  # exists (no -w), so this never reads the secret or triggers a prompt.
+  if ! command -v claude >/dev/null 2>&1 ||
+     ! security find-generic-password -s "Claude Code-credentials" >/dev/null 2>&1; then
+    todo "Log in to Claude Code" \
+      "run 'claude' and follow the browser prompt, then 'claude doctor' to verify"
+  fi
+
+  if command -v gh >/dev/null 2>&1 && ! gh auth status >/dev/null 2>&1; then
+    todo "Log in to GitHub" "gh auth login"
+  fi
+
+  # Toolbox installs IDEs into ~/Applications by default; the name varies by
+  # edition ("IntelliJ IDEA", "IntelliJ IDEA Ultimate", ...), hence the glob.
+  if ! compgen -G "$HOME/Applications/IntelliJ IDEA*.app" >/dev/null &&
+     ! compgen -G "/Applications/IntelliJ IDEA*.app" >/dev/null; then
+    todo "Install IntelliJ IDEA" \
+      "open JetBrains Toolbox, log in with your JetBrains account, install IntelliJ" \
+      "then turn on Backup and Sync in IntelliJ to restore settings and plugins"
+  fi
+
+  if git -C "$DOTFILES" remote get-url origin 2>/dev/null | grep -q '^https://'; then
+    todo "Switch this repo's remote to SSH (after gh auth login)" \
+      "git -C \"$DOTFILES\" remote set-url origin git@github.com:joelchelliah/dotfiles.git"
+  fi
+
+  if [[ -d /Applications/Xcode.app ]] && ! xcodebuild -license check >/dev/null 2>&1; then
+    todo "Accept the Xcode license" "sudo xcodebuild -license accept"
+  fi
+
+  if (( pending == 0 )); then
+    ok "nothing left that can be checked automatically"
+  fi
+
+  # ── can't be checked from a script: always shown ──
+
+  printf '\n  %sAlso, if not done yet:%s\n' "$bold" "$reset"
+  info "• Sign in to 1Password"
+  info "• Sign in to VSCode Settings Sync (accounts icon, bottom-left)"
+  info "• Grant Hammerspoon Accessibility permission (System Settings → Privacy & Security)"
+  info "• Raycast settings: sign in + Cloud Sync (Pro), or import a .rayconfig from the old Mac"
+  info "• App Store apps (Xcode etc.)"
+  info "re-run './install.sh --todo' any time to see what's left"
+}
+
 # ── main ──────────────────────────────────────────────────────────────────────
 
 main() {
@@ -243,8 +316,11 @@ main() {
     --macos)
       apply_macos_defaults
       ;;
+    --todo)
+      print_manual_steps
+      ;;
     -h|--help)
-      sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     "")
@@ -258,6 +334,7 @@ main() {
       setup_runtimes
       setup_github
       apply_macos_defaults
+      print_manual_steps
 
       step "Done"
       info "open a new terminal to pick everything up"

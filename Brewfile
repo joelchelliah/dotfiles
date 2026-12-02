@@ -94,10 +94,18 @@ brew "jadx"                    # android dex decompiler
 #         brew install --cask --adopt ghostty
 #
 #     These lines are safe on a FRESH machine, where there is nothing to adopt.
+#
+#     If adopting fails with "chgrp: ... Operation not permitted" (even under
+#     sudo), macOS is blocking the terminal from modifying other apps. Either
+#     grant it System Settings → Privacy & Security → App Management (then
+#     restart the terminal), or simpler: trash the hand-installed app and run
+#     a plain `brew install --cask <name>`. App data in ~/Library is kept.
 
 cask "ghostty"                 # terminal — config in ghostty/
 cask "visual-studio-code"       # settings come from Settings Sync, not this repo
 # cask "raycast" # Installing via brew seems to be broken. Crashes on sleep (31.08.26)
+#                  Install by hand from https://www.raycast.com — install.sh lists it
+#                  under "Manual steps" until /Applications/Raycast.app exists.
 cask "hammerspoon"             # window management — config in hammerspoon/
 cask "1password"
 cask "google-chrome"
@@ -105,6 +113,14 @@ cask "slack"
 cask "spotify"
 cask "notion"
 cask "ngrok"
+cask "jetbrains-toolbox"       # installs IntelliJ — the IDE itself is NOT a cask here
+
+# Claude — desktop app, and Claude Code for the terminal (`claude`).
+# claude-code tracks the stable channel. Homebrew installs don't self-update on
+# their own; zsh/custom/claude.zsh sets CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE=1
+# so Claude Code runs `brew upgrade claude-code` itself.
+cask "claude"
+cask "claude-code"
 
 # # # # # # # # # # # # # # # # # # # # # # # #
 # #                  FONTS                   # #

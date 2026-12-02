@@ -26,7 +26,8 @@ That's it. The script is idempotent — re-run it any time.
 Everything tracked in this repo comes back automatically, because restoring
 *is* just re-creating the symlinks:
 
-- Homebrew + every package and app in the `Brewfile`
+- Homebrew + every package and app in the `Brewfile`, including the Claude
+  desktop app and Claude Code (`claude`)
 - Oh My Zsh, then shell, git, terminal, Hammerspoon and `mise` configs
 - SSH client config, GitHub CLI prefs, Claude Code instructions
 - Language runtimes via `mise`
@@ -36,8 +37,12 @@ Everything tracked in this repo comes back automatically, because restoring
 
 Only the things deliberately kept out of a public repo, plus whatever macOS
 won't let a script touch. See [Manual steps](#manual-steps) for the full list —
-the short version is: sign into 1Password, re-issue the `~/.npmrc` tokens,
-import Raycast settings, and grant Hammerspoon accessibility permission.
+the short version is: install Raycast, sign into 1Password, Claude Code and
+VSCode Settings Sync, import Raycast settings, and grant Hammerspoon
+accessibility permission.
+
+The end of `install.sh` prints a checklist of whatever is still left —
+re-run `./install.sh --todo` to see it again.
 
 ### Partial runs
 
@@ -45,6 +50,7 @@ import Raycast settings, and grant Hammerspoon accessibility permission.
 ./install.sh --links    # just re-link dotfiles
 ./install.sh --brew     # just sync Homebrew packages
 ./install.sh --macos    # just apply system defaults
+./install.sh --todo     # just list the manual steps still left
 ```
 
 ## Migrating a machine from the old setup
@@ -160,8 +166,8 @@ when a config file next to it does:
 |---|---|
 | `~/.ssh/id_*` | Private keys. `gh auth login` mints a fresh one for GitHub. |
 | `~/.config/gh/hosts.yml` | OAuth token. Re-auth with `gh auth login`. |
-| `~/.npmrc` | Registry auth tokens. Re-issue the PATs. |
-| `~/.zsh_history` | Can contain pasted secrets. Move it by hand, outside git. |
+| `~/.npmrc` | Registry auth tokens, if a project ever needs them. |
+| `~/.zsh_history` | Can contain pasted secrets. |
 | `~/.kube/config` | Cluster creds. Regenerate from the cloud CLI. |
 | VSCode settings | Handled by Settings Sync — sign in and it all comes back. |
 
@@ -178,14 +184,21 @@ Things `install.sh` can't do:
   Brewfile installs the font, and the config selects it by exact family name.
   If glyphs render as boxes, check the name matches:
   `ghostty +list-fonts | grep -i fira`
-- **SSH keys** — `gh auth login` handles GitHub; other hosts are manual
 - **Repo remote** — the initial clone is over HTTPS; once `gh auth login` has
   set up a key, switch it:
   `git remote set-url origin git@github.com:joelchelliah/dotfiles.git`
-- **`~/.npmrc`** — re-issue the GitHub Packages and FontAwesome tokens; the
-  file itself is never committed
-- **Raycast** — settings are exported from the app itself (*Export Settings &
-  Data*), not from this repo
+- **Raycast** — not in the Brewfile (the cask crashes on sleep); download it
+  from [raycast.com](https://www.raycast.com). Settings live in the app, not
+  this repo: with Raycast Pro, sign in and turn on Cloud Sync; otherwise run
+  *Export Settings & Data* on the old Mac and import the `.rayconfig` here.
+  Tip: turn on scheduled exports (Settings → Advanced → Export) so there's
+  always a recent backup
+- **Claude Code login** — run `claude` once and log in in the browser; check
+  with `claude doctor`. Updates itself via `brew upgrade` thanks to
+  `zsh/custom/claude.zsh`
+- **IntelliJ IDEA** — the Brewfile installs JetBrains Toolbox, not the IDE.
+  Open Toolbox, log in with your JetBrains account (that's the licence), and
+  install IntelliJ from there; Toolbox keeps it updated. Turn on
+  *Backup and Sync* in IntelliJ to restore settings and plugins
 - **Hammerspoon** — needs Accessibility permission granted in System Settings
   on first launch; nothing can script that
-- **Shell history** — `~/.zsh_history` is not in git; copy it across by hand

@@ -51,6 +51,10 @@ defaults write NSGlobalDomain InitialKeyRepeat -int 15
 defaults write -g com.apple.trackpad.scaling 2
 defaults write -g com.apple.mouse.scaling 2.5
 
+# Turn off "natural" scrolling. One global switch: macOS applies it to both
+# trackpad and mouse. Takes effect after logging out and back in.
+defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+
 # ── Finder ────────────────────────────────────────────────────────────────────
 
 # Show all filename extensions, and don't warn when changing them
