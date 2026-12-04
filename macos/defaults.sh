@@ -51,6 +51,12 @@ defaults write NSGlobalDomain InitialKeyRepeat -int 15
 defaults write -g com.apple.trackpad.scaling 2
 defaults write -g com.apple.mouse.scaling 2.5
 
+# Magic Mouse: secondary click → "Click right side". Both domains are needed
+# (the Bluetooth driver one and the one System Settings reads).
+# Takes effect after logging out and back in (or reconnecting the mouse).
+defaults write com.apple.AppleMultitouchMouse MouseButtonMode -string TwoButton
+defaults write com.apple.driver.AppleBluetoothMultitouch.mouse MouseButtonMode -string TwoButton
+
 # Turn off "natural" scrolling. One global switch: macOS applies it to both
 # trackpad and mouse. Takes effect after logging out and back in.
 defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
