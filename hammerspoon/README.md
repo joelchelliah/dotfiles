@@ -27,7 +27,7 @@ Automatic window layouts and keyboard shortcuts for managing windows across mult
 
 All layouts use the keyboard shortcut: **Cmd+Alt+Ctrl** + key.
 
-Edit [init.lua](init.lua) and modify the `layouts` table to update window layouts for various screen setups.
+Edit the `layouts` table in [layouts.lua](layouts.lua) to update window layouts for various screen setups, and [keyboard.lua](keyboard.lua) to change shortcuts. [init.lua](init.lua) wires them together.
 
 ### Window Layout
 | Shortcut | Action |
