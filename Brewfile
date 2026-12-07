@@ -107,6 +107,7 @@ cask "visual-studio-code"       # settings come from Settings Sync, not this rep
 #                  Install by hand from https://www.raycast.com — install.sh lists it
 #                  under "Manual steps" until /Applications/Raycast.app exists.
 cask "hammerspoon"             # window management — config in hammerspoon/
+cask "vorssaint"               # menu bar utilities — settings in vorssaint/
 cask "1password"
 cask "google-chrome"
 cask "slack"

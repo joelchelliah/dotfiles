@@ -81,6 +81,7 @@ Nothing is deleted — everything lands in `~/dotfiles-migration-backup-<date>/`
 | `ghostty/config` | `~/.config/ghostty/config` | Terminal |
 | `mise/config.toml` | `~/.config/mise/config.toml` | Language runtime versions |
 | `hammerspoon/init.lua` | `~/.hammerspoon/init.lua` | Window management |
+| `vorssaint/settings.plist` | `~/.config/vorssaint/settings.plist` | Vorssaint menu bar utilities |
 | `ssh/config` | `~/.ssh/config` | SSH hosts — **no key material** |
 | `gh/config.yml` | `~/.config/gh/config.yml` | GitHub CLI prefs and aliases |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions for Claude Code |
@@ -202,3 +203,7 @@ Things `install.sh` can't do:
   *Backup and Sync* in IntelliJ to restore settings and plugins
 - **Hammerspoon** — needs Accessibility permission granted in System Settings
   on first launch; nothing can script that
+- **Vorssaint** — settings are applied from `vorssaint/settings.plist` at
+  every launch, so changes made in the app are lost on restart unless saved:
+  Settings → Advanced → Backup → *Save to settings file…*, then commit.
+  Permissions are granted per feature in the app

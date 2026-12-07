@@ -168,6 +168,12 @@ link_dotfiles() {
   link "$DOTFILES/mise/config.toml" "$HOME/.config/mise/config.toml"  || failed=1
   link "$DOTFILES/hammerspoon/init.lua" "$HOME/.hammerspoon/init.lua" || failed=1
 
+  # Vorssaint reads this at every launch but never writes it on its own: after
+  # changing settings in the app, use Settings → Advanced → Backup → "Save to
+  # settings file…" and commit. If a save ever replaces the link with a plain
+  # file, re-run './install.sh --links' (the saved file is backed up first).
+  link "$DOTFILES/vorssaint/settings.plist" "$HOME/.config/vorssaint/settings.plist" || failed=1
+
   # gh rewrites config.yml by replacing it, which can turn this link back into
   # a plain file. Harmless — just re-run './install.sh --links' if it drifts.
   link "$DOTFILES/gh/config.yml"    "$HOME/.config/gh/config.yml"     || failed=1
@@ -297,6 +303,7 @@ print_manual_steps() {
   info "• Sign in to 1Password"
   info "• Sign in to VSCode Settings Sync (accounts icon, bottom-left)"
   info "• Grant Hammerspoon Accessibility permission (System Settings → Privacy & Security)"
+  info "• Grant Vorssaint the permissions its features ask for (it lists which feature needs what)"
   info "• Raycast settings: sign in + Cloud Sync (Pro), or import a .rayconfig from the old Mac"
   info "• App Store apps (Xcode etc.)"
   info "re-run './install.sh --todo' any time to see what's left"
