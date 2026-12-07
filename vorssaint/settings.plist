@@ -1446,7 +1446,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"anchor":"bottomTrailing","rotation":0,"text":"","kind":"none","color":"white","opacity":0.4,"size":0.3}</string>
+		<string>{"kind":"none","opacity":0.4,"anchor":"bottomTrailing","color":"white","text":"","size":0.3,"rotation":0}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
@@ -1581,6 +1581,8 @@
 		<string>command:50</string>
 		<key>switcherWindowlessApps</key>
 		<string>finder</string>
+		<key>systemShortcutTakeOverKeys</key>
+		<array/>
 		<key>temperatureUnit</key>
 		<string>celsius</string>
 		<key>textSnippetsEnabled</key>
@@ -1652,17 +1654,17 @@
 		<key>windowLayoutScreenGap</key>
 		<integer>0</integer>
 		<key>windowLayoutShortcutBottom</key>
-		<string>control+option:125</string>
+		<string>control+option+command:125</string>
 		<key>windowLayoutShortcutBottomCenterSixth</key>
 		<string>none</string>
 		<key>windowLayoutShortcutBottomLeft</key>
-		<string>control+option:38</string>
+		<string>none</string>
 		<key>windowLayoutShortcutBottomLeftSixth</key>
 		<string>none</string>
 		<key>windowLayoutShortcutBottomQuarter</key>
 		<string>none</string>
 		<key>windowLayoutShortcutBottomRight</key>
-		<string>control+option:40</string>
+		<string>none</string>
 		<key>windowLayoutShortcutBottomRightSixth</key>
 		<string>none</string>
 		<key>windowLayoutShortcutBottomThird</key>
@@ -1670,7 +1672,7 @@
 		<key>windowLayoutShortcutBottomTwoThirds</key>
 		<string>none</string>
 		<key>windowLayoutShortcutCenter</key>
-		<string>control+option:8</string>
+		<string>none</string>
 		<key>windowLayoutShortcutCenterHalf</key>
 		<string>none</string>
 		<key>windowLayoutShortcutCenterThird</key>
@@ -1678,53 +1680,53 @@
 		<key>windowLayoutShortcutCenterTwoThirds</key>
 		<string>none</string>
 		<key>windowLayoutShortcutFullScreen</key>
-		<string>none</string>
+		<string>control+option+shift+command:3</string>
 		<key>windowLayoutShortcutLeft</key>
-		<string>control+option:123</string>
+		<string>control+option+command:123</string>
 		<key>windowLayoutShortcutLeftMiddleQuarter</key>
 		<string>none</string>
 		<key>windowLayoutShortcutLeftQuarter</key>
 		<string>none</string>
 		<key>windowLayoutShortcutLeftThird</key>
-		<string>control+option:2</string>
+		<string>none</string>
 		<key>windowLayoutShortcutLeftTwoThirds</key>
-		<string>control+option:14</string>
+		<string>none</string>
 		<key>windowLayoutShortcutLowerMiddleQuarter</key>
 		<string>none</string>
 		<key>windowLayoutShortcutMarginMaximize</key>
 		<string>none</string>
 		<key>windowLayoutShortcutMaximize</key>
-		<string>control+option:36</string>
+		<string>control+option+command:3</string>
 		<key>windowLayoutShortcutMiddleThird</key>
 		<string>none</string>
 		<key>windowLayoutShortcutNextDisplay</key>
-		<string>control+option+command:124</string>
+		<string>control+option+command:50</string>
 		<key>windowLayoutShortcutPreviousDisplay</key>
 		<string>none</string>
 		<key>windowLayoutShortcutRestore</key>
 		<string>control+option:15</string>
 		<key>windowLayoutShortcutRight</key>
-		<string>control+option:124</string>
+		<string>control+option+command:124</string>
 		<key>windowLayoutShortcutRightMiddleQuarter</key>
 		<string>none</string>
 		<key>windowLayoutShortcutRightQuarter</key>
 		<string>none</string>
 		<key>windowLayoutShortcutRightThird</key>
-		<string>control+option:5</string>
+		<string>none</string>
 		<key>windowLayoutShortcutRightTwoThirds</key>
-		<string>control+option:17</string>
+		<string>none</string>
 		<key>windowLayoutShortcutTop</key>
-		<string>control+option:126</string>
+		<string>control+option+command:126</string>
 		<key>windowLayoutShortcutTopCenterSixth</key>
 		<string>none</string>
 		<key>windowLayoutShortcutTopLeft</key>
-		<string>control+option:32</string>
+		<string>none</string>
 		<key>windowLayoutShortcutTopLeftSixth</key>
 		<string>none</string>
 		<key>windowLayoutShortcutTopQuarter</key>
 		<string>none</string>
 		<key>windowLayoutShortcutTopRight</key>
-		<string>control+option:34</string>
+		<string>none</string>
 		<key>windowLayoutShortcutTopRightSixth</key>
 		<string>none</string>
 		<key>windowLayoutShortcutTopThird</key>

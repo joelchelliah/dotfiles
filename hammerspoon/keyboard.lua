@@ -12,45 +12,6 @@ hs.hotkey.bind(hyper, "H", function() layouts.apply("homeOffice") end)
 hs.hotkey.bind(hyper, "L", function() layouts.apply("laptopOnly") end)
 hs.hotkey.bind(hyper, "A", function() layouts.apply(layouts.detect()) end) -- Auto-detect
 
--- ── Window Movement ───────────────────────────────────────────────────────────
-
-hs.hotkey.bind(hyper, "Left", function()
-  local win = hs.window.focusedWindow()
-  if win then win:move({0, 0, 0.5, 1}, nil, true, 0) end
-end)
-
-hs.hotkey.bind(hyper, "Right", function()
-  local win = hs.window.focusedWindow()
-  if win then win:move({0.5, 0, 0.5, 1}, nil, true, 0) end
-end)
-
-hs.hotkey.bind(hyper, "Up", function()
-  local win = hs.window.focusedWindow()
-  if win then win:move({0, 0, 1, 0.5}, nil, true, 0) end
-end)
-
-hs.hotkey.bind(hyper, "Down", function()
-  local win = hs.window.focusedWindow()
-  if win then win:move({0, 0.5, 1, 0.5}, nil, true, 0) end
-end)
-
-hs.hotkey.bind(hyper, "F", function()
-  local win = hs.window.focusedWindow()
-  if win then win:maximize(0) end
-end)
-
--- ── Screens ───────────────────────────────────────────────────────────────────
-
--- Move window to next/previous screen
-hs.hotkey.bind(hyper, "N", function()
-  local win = hs.window.focusedWindow()
-  if win then win:moveToScreen(win:screen():next(), true, true, 0) end
-end)
-
-hs.hotkey.bind(hyper, "P", function()
-  local win = hs.window.focusedWindow()
-  if win then win:moveToScreen(win:screen():previous(), true, true, 0) end
-end)
 
 -- ── Debug ─────────────────────────────────────────────────────────────────────
 
@@ -62,3 +23,7 @@ hs.hotkey.bind(hyper, "D", function()
     hs.alert.show("App: " .. app:name() .. "\nTitle: " .. win:title())
   end
 end)
+
+-- ── Other ─────────────────────────────────────────────────────────────────────
+
+-- All other keyboard shortcuts are defined in Vorssaint
